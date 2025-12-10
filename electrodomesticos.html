@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Electrodomésticos - Tienda Electrónica</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="menu">
+    <nav>
+        <div class="logo" onclick="location.href='index.html'">Tienda Electrónica</div>
+        <div class="hamburguesa" id="hamburguesa">☰</div>
+        <ul id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="celulares.html">Celulares</a></li>
+            <li><a href="laptops.html">Laptops</a></li>
+            <li><a href="tablets.html">Tablets</a></li>
+            <li><a href="relojes.html">Relojes</a></li>
+            <li><a href="televisores.html">Televisores</a></li>
+            <li><a href="electrodomesticos.html">Electrodomésticos</a></li>
+            <li><button onclick="toggleCarrito()" class="menu-btn">🛒 Carrito</button></li>
+            <li><button onclick="toggleComparacion()" class="menu-btn">⚖️ Comparar</button></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="grupo">
+    <h2>Electrodomésticos</h2>
+    <div class="items-container" id="electrodomesticos-container"></div>
+</section>
+
+<footer>
+    <p>© 2025 Tienda Electrónica</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+window.onload = () => {
+    cargarProductos('electrodomesticos');
+};
+</script>
+</body>
+</html>

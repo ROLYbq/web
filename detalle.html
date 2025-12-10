@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalle de Producto</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="menu">
+    <nav>
+        <div class="logo" onclick="location.href='index.html'">Tienda Electrónica</div>
+        <div class="hamburguesa" id="hamburguesa">☰</div>
+        <ul id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="celulares.html">Celulares</a></li>
+            <li><a href="laptops.html">Laptops</a></li>
+            <li><a href="tablets.html">Tablets</a></li>
+            <li><a href="relojes.html">Relojes</a></li>
+            <li><a href="televisores.html">Televisores</a></li>
+            <li><a href="electrodomesticos.html">Electrodomésticos</a></li>
+            <li><button onclick="toggleCarrito()" class="menu-btn">🛒 Carrito</button></li>
+            <li><button onclick="toggleComparacion()" class="menu-btn">⚖️ Comparar</button></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="detalle-producto">
+    <div id="producto-detalle"></div>
+</main>
+
+<footer>
+    <p>© 2025 Tienda Electrónica</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const detalleContainer = document.getElementById('producto-detalle');
+    const producto = JSON.parse(localStorage.getItem('productoSeleccionado'));
+    if (!producto) {
+        detalleContainer.innerHTML = '<p>Producto no encontrado.</p>';
+        return;
+    }
+
+    // Mostrar detalle completo
+    detalleContainer.innerHTML = `
+        <div class="detalle-card">
+            <h1>${producto.nombre}</h1>
+            <img src="${producto.img}" alt="${producto.nombre}" class="img-detalle">
+            <p><strong>Precio:</strong> Bs ${producto.precio.toFixed(2)}</p>
+            <p><strong>Descripción:</strong> ${producto.descripcion}</p>
+            <p><strong>Marca:</strong> ${producto.marca}</p>
+            <p><strong>RAM:</strong> ${producto.ram || 'N/A'}</p>
+            <p><strong>Almacenamiento:</strong> ${producto.memoria || 'N/A'}</p>
+            <p><strong>Pantalla:</strong> ${producto.pantalla || 'N/A'}</p>
+            <p><strong>Batería:</strong> ${producto.bateria || 'N/A'}</p>
+            <div class="detalle-botones">
+                <button onclick='agregarProducto("carrito", ${JSON.stringify(producto)})'>🛒 Agregar al Carrito</button>
+                <button onclick='agregarProducto("comparacion", ${JSON.stringify(producto)})'>⚖️ Comparar</button>
+            </div>
+        </div>
+    `;
+});
+</script>
+</body>
+</html>

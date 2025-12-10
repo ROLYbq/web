@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Compra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Formulario de Compra</h1>
+    </header>
+
+    <section>
+        <p>Aquí se mostrarán los productos del carrito y se podrá completar la compra.</p>
+        <div id="carrito-compra"></div>
+        <form id="form-compra">
+            <label>Nombre: <input type="text" name="nombre" required></label><br>
+            <label>Correo: <input type="email" name="correo" required></label><br>
+            <label>Dirección: <input type="text" name="direccion" required></label><br>
+            <button type="submit">Finalizar Compra</button>
+        </form>
+    </section>
+
+    <script>
+        const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const carritoDiv = document.getElementById('carrito-compra');
+
+        if(carrito.length === 0){
+            carritoDiv.innerHTML = '<p>El carrito está vacío</p>';
+        } else {
+            let html = '<ul>';
+            carrito.forEach(p => {
+                html += `<li>${p.nombre} - Bs ${p.precio.toFixed(2)}</li>`;
+            });
+            html += '</ul>';
+            carritoDiv.innerHTML = html;
+        }
+
+        document.getElementById('form-compra').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Compra realizada con éxito!');
+            localStorage.removeItem('carrito');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

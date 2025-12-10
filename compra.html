@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - Tienda Electrónica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="menu">
+    <nav>
+        <div class="logo" onclick="location.href='index.html'">Tienda Electrónica</div>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="grupo">
+    <h2>Resumen de tu compra</h2>
+    <div id="compra-container"></div>
+    <div style="text-align:center; margin-top: 20px;">
+        <button onclick="location.href='index.html'">Volver al Inicio</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Tienda Electrónica</p>
+</footer>
+
+<script>
+const compraContainer = document.getElementById('compra-container');
+const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+if (carrito.length === 0) {
+    compraContainer.innerHTML = "<p>Tu carrito está vacío.</p>";
+} else {
+    let total = 0;
+    const ul = document.createElement('ul');
+    carrito.forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${p.nombre}</strong> - Bs ${p.precio.toFixed(2)}`;
+        ul.appendChild(li);
+        total += p.precio;
+    });
+    compraContainer.appendChild(ul);
+    compraContainer.innerHTML += `<p><strong>Total: Bs ${total.toFixed(2)}</strong></p>`;
+    compraContainer.innerHTML += `<p>Gracias por tu compra!</p>`;
+    localStorage.removeItem('carrito'); // Vaciar carrito al finalizar
+}
+</script>
+
+</body>
+</html>

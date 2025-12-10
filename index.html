@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tienda Electrónica</title>
+    <meta name="description" content="Tienda Electrónica: descubre celulares, laptops, tablets, relojes y electrodomésticos de última tecnología." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="menu">
+    <nav>
+        <div class="logo" onclick="location.href='index.html'">Tienda Electrónica</div>
+        <div class="hamburguesa" id="hamburguesa">☰</div>
+        <ul id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="celulares.html">Celulares</a></li>
+            <li><a href="laptops.html">Laptops</a></li>
+            <li><a href="tablets.html">Tablets</a></li>
+            <li><a href="relojes.html">Relojes</a></li>
+            <li><a href="televisores.html">Televisores</a></li>
+            <li><a href="electrodomesticos.html">Electrodomésticos</a></li>
+            <li><button onclick="toggleCarrito()" class="menu-btn">🛒 Carrito</button></li>
+            <li><button onclick="toggleComparacion()" class="menu-btn">⚖️ Comparar</button></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="portada">
+    <h1>Tecnología moderna</h1>
+    <p>Explora nuestra colección de productos electrónicos</p>
+    <button onclick="location.href='celulares.html'">Ver Productos</button>
+</section>
+
+<section class="grupo">
+    <h2>Celulares Destacados</h2>
+    <div class="items-container" id="celulares-container"></div>
+</section>
+
+<section class="grupo">
+    <h2>Laptops Destacadas</h2>
+    <div class="items-container" id="laptops-container"></div>
+</section>
+
+<section class="grupo">
+    <h2>Tablets Destacadas</h2>
+    <div class="items-container" id="tablets-container"></div>
+</section>
+
+<section class="grupo">
+    <h2>Relojes Destacados</h2>
+    <div class="items-container" id="relojes-container"></div>
+</section>
+
+<section class="grupo">
+    <h2>Televisores Destacados</h2>
+    <div class="items-container" id="televisores-container"></div>
+</section>
+
+<section class="grupo">
+    <h2>Electrodomésticos Destacados</h2>
+    <div class="items-container" id="electrodomesticos-container"></div>
+</section>
+
+<footer>
+    <p>© 2025 Tienda Electrónica</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+window.onload = () => {
+    // Cargar solo productos destacados (los primeros 4 de cada categoría)
+    cargarProductos('index');
+};
+</script>
+
+</body>
+</html>
